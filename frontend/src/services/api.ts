@@ -67,6 +67,19 @@ export const deleteStudent = async (studentId: string): Promise<void> => {
   })
 }
 
+export const addStudent = async (studentData: {
+  firstName: string
+  lastName: string
+  email: string
+  studentId: string
+  phone?: string
+  address?: string
+}): Promise<StudentProfile> =>
+  apiFetch('students', {
+    method: 'POST',
+    body: JSON.stringify(studentData),
+  })
+
 export const createCourse = async (course: Omit<Course, 'id' | 'enrolledCourseIds'>): Promise<Course> =>
   apiFetch('courses', {
     method: 'POST',
@@ -97,4 +110,15 @@ export const enrollStudent = async (userId: string, courseId: string) =>
 export const dropStudent = async (userId: string, courseId: string) =>
   apiFetch(`enrollments?userId=${encodeURIComponent(userId)}&courseId=${encodeURIComponent(courseId)}`, {
     method: 'DELETE',
+  })
+
+export const addFaculty = async (facultyData: {
+  name: string
+  email: string
+  department: string
+  phone: string
+}): Promise<{ id: string; name: string; email: string; department: string; phone: string }> =>
+  apiFetch('faculty', {
+    method: 'POST',
+    body: JSON.stringify(facultyData),
   })
