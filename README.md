@@ -1,7 +1,7 @@
-# Student Management Task 2
+# Student Management Task 3
 
 ## Project Title
-Student Management Task 2
+Student Management Task 3
 
 ## Project Description
 This project is a student management application with a React frontend and an Express backend. The backend stores student records in a PostgreSQL database and exposes a REST API for managing students. The frontend is built with React, TypeScript, and Vite to provide an interactive UI for viewing, creating, updating, and deleting student data.
